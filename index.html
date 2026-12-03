@@ -29,7 +29,7 @@
   .menu .btn-topo:hover { background:var(--ouro-lt); color:var(--vinho); }
 
   /* HERO */
-  .hero { max-width:1120px; margin:0 auto; padding:64px 24px 72px; display:grid; grid-template-columns:1.1fr .9fr; gap:56px; align-items:center; }
+  .hero { max-width:1120px; margin:0 auto; padding:64px 24px 72px; display:grid; grid-template-columns:.85fr 1.15fr; gap:56px; align-items:center; }
   .hero-linha { width:56px; height:2px; background:var(--ouro); margin-bottom:22px; }
   .hero h1 { font-family:'Cormorant Garamond',serif; font-weight:400; font-size:clamp(38px,5.2vw,62px); line-height:1.08; color:var(--vinho); margin-bottom:22px; }
   .hero h1 em { font-style:italic; font-weight:300; color:var(--ouro); }
@@ -42,9 +42,10 @@
   .btn-borda:hover { background:rgba(86,9,44,.05); }
   .hero-selo { font-size:13px; color:var(--cinza); letter-spacing:.3px; }
   .hero-selo strong { color:var(--vinho); font-weight:500; }
-  .hero-foto { position:relative; justify-self:center; width:100%; max-width:420px; }
-  .hero-foto::before { content:''; position:absolute; inset:-14px 14px 14px -14px; border:1px solid var(--ouro); border-radius:220px 220px 12px 12px; }
-  .hero-foto img, .foto-vazia { position:relative; display:block; width:100%; aspect-ratio:4/5; object-fit:cover; object-position:center top; border-radius:210px 210px 10px 10px; background:var(--quente); }
+  .hero-foto { position:relative; justify-self:center; width:100%; max-width:380px; margin:0 18px 18px 0; }
+  .hero-foto::before { content:''; position:absolute; top:18px; left:18px; right:-18px; bottom:-18px; border:1.5px solid var(--ouro); }
+  .hero-foto::after { content:''; position:absolute; left:-10px; bottom:46px; width:10px; height:90px; background:var(--vinho); }
+  .hero-foto img, .foto-vazia { position:relative; display:block; width:100%; aspect-ratio:2/3; object-fit:cover; object-position:center top; background:var(--quente); }
   .foto-vazia { display:flex; align-items:center; justify-content:center; text-align:center; padding:30px; background:#FFF59D; color:#5a4a00; font-size:15px; }
 
   /* GERAL */
@@ -134,7 +135,7 @@
   @media (max-width: 760px) {
     .menu a:not(.btn-topo) { display:none; }
     .hero { grid-template-columns:1fr; gap:40px; padding-top:40px; }
-    .hero-foto { max-width:250px; order:-1; }
+    .hero-foto { max-width:240px; order:-1; justify-self:start; }
   }
   @media (max-width: 560px) {
     .cards-dor, .areas-grid, .rod-grid { grid-template-columns:1fr; }
@@ -160,6 +161,9 @@
 
 <!-- HERO -->
 <section class="hero" id="inicio" style="padding-top:64px;">
+  <div class="hero-foto">
+    <img src="foto-neiva.jpg" alt="Neiva Cariati, advogada previdenciária em Osasco" />
+  </div>
   <div>
     <div class="hero-linha"></div>
     <h1>Seus direitos previdenciários merecem <em>atenção de verdade.</em></h1>
@@ -169,9 +173,6 @@
       <a class="btn btn-borda" href="#atuacao">Áreas de atuação</a>
     </div>
     <p class="hero-selo"><strong>Neiva Cariati Advocacia</strong> · OAB/SP 51.663</p>
-  </div>
-  <div class="hero-foto">
-    <div class="foto-vazia">Aqui entra a sua foto<br>(aguardando o arquivo original)</div>
   </div>
 </section>
 
