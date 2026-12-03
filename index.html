@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Advogada Previdenciária em Osasco | Neiva Cariati Advocacia</title>
-<meta name="description" content="Escritório dedicado exclusivamente ao Direito Previdenciário em Osasco/SP, desde 2011. Planejamento previdenciário, aposentadoria da pessoa com deficiência, auxílio-acidente, pensão por morte, BPC/LOAS e revisões. Atendimento presencial e à distância." />
+<meta name="description" content="Advocacia com atuação exclusiva em Direito Previdenciário em Osasco/SP. Advogada desde 2011. Planejamento previdenciário, aposentadoria da pessoa com deficiência, auxílio-acidente, pensão por morte, BPC/LOAS e revisões. Atendimento presencial e à distância." />
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LegalService","name":"Neiva Cariati Advocacia","url":"https://www.neivacariatiadvocacia.com/","image":"https://www.neivacariatiadvocacia.com/foto-neiva.jpg","telephone":"+55 11 96076-7784","email":"neivaadvogada@adv.oabsp.org.br","address":{"@type":"PostalAddress","streetAddress":"Av. Santo Antônio, 1453","addressLocality":"Osasco","addressRegion":"SP","postalCode":"06083-210","addressCountry":"BR"},"openingHours":"Mo-Fr 10:00-17:00","areaServed":"Osasco e região, Brasil e exterior","sameAs":["https://www.instagram.com/neivacariati_advocacia/","https://www.facebook.com/neivacariatiadv"]}
 </script>
@@ -62,7 +62,7 @@
   .situacoes { background:var(--quente); }
   .cards-dor { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:36px; }
   .card-dor { background:var(--branco); border-radius:8px; padding:24px 22px; border-bottom:3px solid transparent; transition:border-color .3s, transform .3s; }
-  .card-dor:hover { border-color:var(--ouro); transform:translateY(-4px); }
+  .card-dor:hover { border-color:var(--ouro); }
   .card-dor-emoji { font-size:26px; margin-bottom:10px; display:block; }
   .card-dor h3 { font-family:'Cormorant Garamond',serif; font-size:19px; color:var(--vinho); font-weight:600; line-height:1.25; margin-bottom:8px; }
   .card-dor p { font-size:14px; margin:0; }
@@ -82,8 +82,9 @@
   .areas h2 em { color:var(--ouro-lt); }
   .areas-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:32px; }
   .area { background:rgba(255,255,255,.06); border:1px solid rgba(201,168,76,.2); border-radius:8px; padding:22px 22px 20px; transition:background .3s, transform .3s; }
-  .area:hover { background:rgba(255,255,255,.1); transform:translateY(-3px); }
-  .area.destaque { border-color:rgba(201,168,76,.6); background:rgba(201,168,76,.10); }
+  .area:hover { background:rgba(255,255,255,.1); }
+  .area.destaque h3 { color:var(--ouro-lt); }
+  .area.destaque .area-num { color:rgba(228,196,122,.85); }
   .area-num { font-family:'Cormorant Garamond',serif; font-size:30px; font-weight:300; color:rgba(201,168,76,.45); line-height:1; margin-bottom:8px; }
   .area h3 { font-family:'Cormorant Garamond',serif; font-size:21px; font-weight:400; color:var(--branco); line-height:1.2; margin-bottom:8px; }
   .area p { color:rgba(255,255,255,.62); font-size:14px; line-height:1.6; margin:0; }
@@ -120,8 +121,32 @@
   .wpp:hover { transform:scale(1.07); }
   .wpp svg { width:30px; height:30px; fill:#fff; }
 
-  .reveal { opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease; }
+  /* EFEITOS */
+  .reveal { opacity:0; transform:translateY(34px); transition:opacity .8s ease, transform .8s cubic-bezier(.2,.7,.2,1); }
   .reveal.visible { opacity:1; transform:none; }
+  .js .cards-dor > *, .js .areas-grid > *, .js .etapas > * { opacity:0; transform:translateY(40px) scale(.97); transition:opacity .7s ease, transform .7s cubic-bezier(.2,.7,.2,1), border-color .3s, background .3s; }
+  .js .cards-dor.visible > *, .js .areas-grid.visible > *, .js .etapas.visible > * { opacity:1; transform:none; }
+  .js .cards-dor.visible > *:hover { transform:translateY(-6px); box-shadow:0 12px 28px rgba(86,9,44,.10); }
+  .js .areas-grid.visible > *:hover { transform:translateY(-5px); }
+  .hero-texto > * { animation:sobe .9s cubic-bezier(.2,.7,.2,1) both; }
+  .hero-texto > *:nth-child(2) { animation-delay:.12s; } .hero-texto > *:nth-child(3) { animation-delay:.24s; }
+  .hero-texto > *:nth-child(4) { animation-delay:.36s; } .hero-texto > *:nth-child(5) { animation-delay:.48s; }
+  .hero-foto { animation:entra-esq 1s cubic-bezier(.2,.7,.2,1) both; }
+  .hero-foto::before { animation:moldura 1.2s .5s cubic-bezier(.2,.7,.2,1) both; }
+  .hero-linha { animation:linha 1s .3s ease both; transform-origin:left; }
+  @keyframes sobe { from { opacity:0; transform:translateY(26px); } to { opacity:1; transform:none; } }
+  @keyframes entra-esq { from { opacity:0; transform:translateX(-40px); } to { opacity:1; transform:none; } }
+  @keyframes moldura { from { opacity:0; transform:translate(-18px,-18px); } to { opacity:1; transform:none; } }
+  @keyframes linha { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+  .card-dor-emoji { transition:transform .4s; }
+  .card-dor:hover .card-dor-emoji { transform:scale(1.18) rotate(-6deg); }
+  .wpp { animation:pulsa 2.8s ease-in-out 2s infinite; }
+  @keyframes pulsa { 0%,100% { box-shadow:0 6px 18px rgba(0,0,0,.25), 0 0 0 0 rgba(37,211,102,.45); } 50% { box-shadow:0 6px 18px rgba(0,0,0,.25), 0 0 0 12px rgba(37,211,102,0); } }
+  .topo { transition:box-shadow .3s; } .topo.rolou { box-shadow:0 6px 20px rgba(0,0,0,.18); }
+  .topo-logo img { transition:height .3s; } .topo.rolou .topo-logo img { height:38px; }
+  #subir { position:fixed; right:28px; bottom:90px; z-index:59; width:40px; height:40px; border-radius:50%; background:var(--vinho); color:var(--ouro-lt); border:1px solid rgba(201,168,76,.5); display:flex; align-items:center; justify-content:center; text-decoration:none; font-size:18px; opacity:0; pointer-events:none; transform:translateY(10px); transition:opacity .3s, transform .3s; }
+  #subir.ver { opacity:1; pointer-events:auto; transform:none; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } .reveal, .js .cards-dor > *, .js .areas-grid > *, .js .etapas > * { opacity:1 !important; transform:none !important; } }
 
   @media (max-width: 980px) {
     .cards-dor { grid-template-columns:repeat(2,1fr); }
@@ -164,7 +189,7 @@
   <div class="hero-foto">
     <img src="foto-neiva.jpg" alt="Neiva Cariati, advogada previdenciária em Osasco" />
   </div>
-  <div>
+  <div class="hero-texto">
     <div class="hero-linha"></div>
     <h1>Seus direitos previdenciários merecem <em>atenção de verdade.</em></h1>
     <p class="hero-sub">Advocacia dedicada exclusivamente ao Direito Previdenciário, em Osasco/SP. Atendimento presencial e à distância, com orientação clara em cada etapa.</p>
@@ -181,7 +206,7 @@
   <div class="largo reveal">
     <p class="rotulo">Para quem é este trabalho</p>
     <h2>Você se identifica com <em>alguma dessas situações?</em></h2>
-    <div class="cards-dor">
+    <div class="cards-dor anima">
       <div class="card-dor"><span class="card-dor-emoji">📋</span><h3>Quero planejar minha aposentadoria</h3><p>Contribuiu por anos e quer saber qual o melhor momento e a melhor regra para se aposentar.</p></div>
       <div class="card-dor"><span class="card-dor-emoji">⏳</span><h3>Não sei quanto tempo falta para me aposentar</h3><p>As regras mudaram com a Reforma e você não sabe qual regra de transição se aplica ao seu caso.</p></div>
       <div class="card-dor"><span class="card-dor-emoji">🗂️</span><h3>Tem período que não aparece no INSS</h3><p>Trabalhou com carteira assinada, como autônomo ou no exterior, mas o CNIS não mostra todo o seu tempo.</p></div>
@@ -199,13 +224,14 @@
   <div class="container reveal">
     <p class="rotulo">Quem está do seu lado</p>
     <h2>Advogada previdenciária<br><em>com quem você pode contar</em></h2>
-    <p>Meu nome é <strong>Neiva Cariati</strong> e há mais de 15 anos atuo exclusivamente no Direito Previdenciário. Não trabalho com tudo: escolhi me dedicar a uma área só, para cuidar melhor de cada caso.</p>
+    <p>Meu nome é <strong>Neiva Cariati</strong>. Sou advogada desde maio de 2011, formada pelo Centro Universitário FIEO (UNIFIEO) e pós-graduada em Direito Previdenciário.</p>
+    <p>Desde o início da carreira atuo na área previdenciária e hoje me dedico exclusivamente a ela. Não trabalho com tudo: escolhi uma área só, para cuidar melhor de cada caso.</p>
     <blockquote>"Cada benefício representa segurança real na vida de uma família."</blockquote>
     <p>Atendo de forma presencial em Osasco/SP ou à distância, para todo o Brasil e para brasileiros que moram no exterior. Eu te oriento em cada etapa, para você saber o que está acontecendo e o que precisa providenciar.</p>
     <div class="numeros">
-      <div class="numero-item"><div class="numero-valor">+15</div><div class="numero-label">anos de atuação</div></div>
-      <div class="numero-item"><div class="numero-valor">100%</div><div class="numero-label">direito previdenciário</div></div>
-      <div class="numero-item"><div class="numero-valor">2011</div><div class="numero-label">escritório em Osasco</div></div>
+      <div class="numero-item"><div class="numero-valor" data-conta="15" data-prefixo="+">+15</div><div class="numero-label">anos de advocacia</div></div>
+      <div class="numero-item"><div class="numero-valor" data-conta="100" data-sufixo="%">100%</div><div class="numero-label">dedicação ao previdenciário</div></div>
+      <div class="numero-item"><div class="numero-valor">2011</div><div class="numero-label">advogada desde</div></div>
     </div>
   </div>
 </section>
@@ -215,7 +241,7 @@
   <div class="largo">
     <p class="rotulo reveal">O que faço</p>
     <h2 class="reveal">Áreas de <em>atuação</em></h2>
-    <div class="areas-grid reveal">
+    <div class="areas-grid anima">
       <div class="area destaque"><div class="area-num">01</div><h3>Planejamento de Aposentadoria</h3><p>Consultoria personalizada com cálculos e simulações, para decidir com segurança antes de pedir a aposentadoria.</p></div>
       <div class="area"><div class="area-num">02</div><h3>Auxílio-Acidente</h3><p>Para quem ficou com sequelas que reduzem a capacidade de trabalho, mesmo continuando a trabalhar.</p></div>
       <div class="area"><div class="area-num">03</div><h3>Aposentadoria da Pessoa com Deficiência</h3><p>Regras próprias, com redução de idade ou de tempo de contribuição conforme o grau da deficiência.</p></div>
@@ -234,7 +260,7 @@
   <div class="largo reveal">
     <p class="rotulo">Sem segredo</p>
     <h2>Como <em>trabalhamos juntos</em></h2>
-    <div class="etapas">
+    <div class="etapas anima">
       <div class="etapa"><div class="etapa-num">1</div><div><h3>Primeira conversa</h3><p>Você me conta a sua situação, sem pressa e sem julgamento.</p></div></div>
       <div class="etapa"><div class="etapa-num">2</div><div><h3>Análise</h3><p>Verifico seu histórico no CNIS e o caminho mais adequado.</p></div></div>
       <div class="etapa"><div class="etapa-num">3</div><div><h3>Documentação</h3><p>Explico com clareza quais documentos são necessários.</p></div></div>
@@ -298,11 +324,22 @@
   <svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.2c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.3 1.3-4-.3-.4c-1.1-1.7-1.7-3.7-1.7-5.7C5.4 9.8 10.2 5 16 5s10.6 4.8 10.6 10.6S21.8 26.1 16 26.1zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.3.2-1.5-.1-.1-.3-.2-.6-.3z"/></svg>
 </a>
 
+<a id="subir" href="#inicio" aria-label="Voltar ao topo">↑</a>
+
 <script>
+  document.documentElement.classList.add('js');
+  document.querySelectorAll('.anima').forEach(g => [...g.children].forEach((c,i) => c.style.transitionDelay = (i*0.08)+'s'));
+  const topo = document.querySelector('.topo'), subir = document.getElementById('subir');
+  addEventListener('scroll', () => { topo.classList.toggle('rolou', scrollY > 30); subir.classList.toggle('ver', scrollY > 700); }, { passive:true });
+  function conta(el){ const fim=+el.dataset.conta, pre=el.dataset.prefixo||'', suf=el.dataset.sufixo||''; let t0=null;
+    const passo=t=>{ t0=t0||t; const p=Math.min((t-t0)/1400,1); el.textContent=pre+Math.round(fim*(1-Math.pow(1-p,3)))+suf; if(p<1) requestAnimationFrame(passo); };
+    requestAnimationFrame(passo); }
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
   }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  document.querySelectorAll('.reveal, .anima').forEach(el => observer.observe(el));
+  const obsNum = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { conta(e.target); obsNum.unobserve(e.target); } }), { threshold:.6 });
+  document.querySelectorAll('[data-conta]').forEach(el => obsNum.observe(el));
 </script>
 </body>
 </html>
