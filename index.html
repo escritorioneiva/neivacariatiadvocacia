@@ -129,6 +129,8 @@
   .js .card-anima.gira-esq { transform:perspective(900px) rotateY(-75deg) translateX(-40px); transform-origin:left center; }
   .js .card-anima.gira-dir { transform:perspective(900px) rotateY(75deg) translateX(40px); transform-origin:right center; }
   .js .card-anima.estoura { transform:scale(.4); }
+  .js .etapas .card-anima::before { transform:scaleX(0); transform-origin:left; transition:transform .6s ease; transition-delay:inherit; }
+  .js .etapas .card-anima.visible::before { transform:scaleX(1); }
   .js .card-anima.visible { opacity:1; transform:none; }
   .js .card-anima.de-esq > *, .js .card-anima.gira-esq > * { transform:translateY(30px) translateX(20px); }
   .js .card-anima.de-dir > *, .js .card-anima.gira-dir > * { transform:translateY(30px) translateX(-20px); }
@@ -344,7 +346,7 @@
     const cols = getComputedStyle(g).gridTemplateColumns.split(' ').length || 1;
     const tipo = g.classList.contains('areas-grid') ? ['gira-esq','gira-dir'] : g.classList.contains('etapas') ? ['estoura','estoura'] : ['de-esq','de-dir'];
     [...g.children].forEach((c,i) => {
-      const base = (i % cols) * 0.32;
+      const base = g.classList.contains('etapas') ? (cols > 1 ? i * 0.75 : 0.1) : (i % cols) * 0.32;
       c.classList.add('card-anima', tipo[i % 2]);
       c.style.transitionDelay = base + 's';
       [...c.children].forEach((p,j) => p.style.transitionDelay = (base + 0.5 + j*0.22) + 's');
