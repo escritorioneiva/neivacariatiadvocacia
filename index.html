@@ -217,9 +217,9 @@
 
 <!-- SITUAÇÕES -->
 <section class="situacoes">
-  <div class="largo reveal">
-    <p class="rotulo">Para quem é este trabalho</p>
-    <h2>Você se identifica com <em>alguma dessas situações?</em></h2>
+  <div class="largo">
+    <p class="rotulo reveal">Para quem é este trabalho</p>
+    <h2 class="reveal">Você se identifica com <em>alguma dessas situações?</em></h2>
     <div class="cards-dor anima">
       <div class="card-dor"><span class="card-dor-emoji">📋</span><h3>Quero planejar minha aposentadoria</h3><p>Contribuiu por anos e quer saber qual o melhor momento e a melhor regra para se aposentar.</p></div>
       <div class="card-dor"><span class="card-dor-emoji">⏳</span><h3>Não sei quanto tempo falta para me aposentar</h3><p>As regras mudaram com a Reforma e você não sabe qual regra de transição se aplica ao seu caso.</p></div>
@@ -270,9 +270,9 @@
 
 <!-- COMO FUNCIONA -->
 <section class="como">
-  <div class="largo reveal">
-    <p class="rotulo">Sem segredo</p>
-    <h2>Como <em>trabalhamos juntos</em></h2>
+  <div class="largo">
+    <p class="rotulo reveal">Sem segredo</p>
+    <h2 class="reveal">Como <em>trabalhamos juntos</em></h2>
     <div class="etapas anima">
       <div class="etapa"><div class="etapa-num">1</div><div><h3>Primeira conversa</h3><p>Você me conta a sua situação, sem pressa e sem julgamento.</p></div></div>
       <div class="etapa"><div class="etapa-num">2</div><div><h3>Análise</h3><p>Verifico seu histórico no CNIS e o caminho mais adequado.</p></div></div>
@@ -341,18 +341,20 @@
 
 <script>
   document.documentElement.classList.add('js');
-  const cardsObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); cardsObs.unobserve(e.target); } }), { threshold:.25, rootMargin:'0px 0px -60px 0px' });
+  function revela(c){ const base=+c.dataset.base; c.style.transitionDelay=base+'s'; [...c.children].forEach((p,j)=>p.style.transitionDelay=(base+0.5+j*0.22)+'s'); c.classList.add('visible'); }
+  const cardsObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { revela(e.target); cardsObs.unobserve(e.target); } }), { threshold:.25, rootMargin:'0px 0px -60px 0px' });
+  const etapasObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { [...e.target.children].forEach(revela); etapasObs.unobserve(e.target); } }), { threshold:.2 });
   document.querySelectorAll('.anima').forEach(g => {
     const cols = getComputedStyle(g).gridTemplateColumns.split(' ').length || 1;
     const tipo = g.classList.contains('areas-grid') ? ['gira-esq','gira-dir'] : g.classList.contains('etapas') ? ['estoura','estoura'] : ['de-esq','de-dir'];
     [...g.children].forEach((c,i) => {
-      const base = g.classList.contains('etapas') ? (cols > 1 ? i * 0.75 : 0.1) : (i % cols) * 0.32;
+      const base = g.classList.contains('etapas') ? (cols > 1 ? i * 0.75 : i * 0.6) : (i % cols) * 0.32;
       c.classList.add('card-anima', tipo[i % 2]);
-      c.style.transitionDelay = base + 's';
-      [...c.children].forEach((p,j) => p.style.transitionDelay = (base + 0.5 + j*0.22) + 's');
-      cardsObs.observe(c);
+      c.dataset.base = base;
+      if (!g.classList.contains('etapas')) cardsObs.observe(c);
     });
   });
+  etapasObs.observe(document.querySelector('.etapas'));
   const topo = document.querySelector('.topo'), subir = document.getElementById('subir');
   addEventListener('scroll', () => { topo.classList.toggle('rolou', scrollY > 30); subir.classList.toggle('ver', scrollY > 700); }, { passive:true });
   function conta(el){ const fim=+el.dataset.conta, pre=el.dataset.prefixo||'', suf=el.dataset.sufixo||''; let t0=null;
